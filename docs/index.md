@@ -197,7 +197,7 @@ No new eye tracking data were collected for this resource. Attention paths and d
 
 Plain text form:
 
-> TODO: author list (2027). SAGE-UX: A Multimodal Benchmark Dataset for Semantic Attention and UX Assessment of E-Commerce Web Interfaces. In Proceedings of the ACM Web Conference (WWW 2027), Resource Track.
+> TODO: author list (2027). EcomUX: A Multimodal Benchmark Dataset for Semantic Attention and UX Assessment of E-Commerce Web Interfaces. In Proceedings of the ACM Web Conference (WWW 2027), Resource Track.
 
 ## Contact
 
