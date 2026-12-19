@@ -1,15 +1,17 @@
 ---
 layout: default
 title: EcomUX
-description: A multimodal benchmark dataset for semantic attention and UX assessment of e-commerce web interfaces
+description: A multimodal benchmark dataset for semantic attention and UX assessment of e-commerce interfaces
 ---
 
-![License: CC BY 4.0](https://img.shields.io/badge/Data%20%26%20Docs-CC%20BY%204.0-lightgrey.svg)
-![Code: MIT](https://img.shields.io/badge/Code-MIT-blue.svg)
+[![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/) — Upstream materials retain their [source-specific terms](#license).
+
 ![Interfaces: 724](https://img.shields.io/badge/Interfaces-724-informational)
 ![Platform: Web + Mobile](https://img.shields.io/badge/Platform-Web%20%2B%20Mobile-informational)
 
-**EcomUX** is a multimodal benchmark dataset that links recorded visual attention, interface semantics, functional structure, and interface level UX quality for e-commerce web interfaces. It is built for research on semantic attention analysis, multimodal interface understanding, and computational UX assessment.
+**EcomUX** is a multimodal benchmark dataset that links recorded visual attention, interface semantics, functional structure, and interface level UX quality for e-commerce interfaces. It is built for research on semantic attention analysis, multimodal interface understanding, and computational UX assessment.
+
+![EcomUX example showing a flower store interface, three fixation records, a heatmap, element and hotspot annotations, and a composite UX score of 57.99 out of 100](ecomux-overview.png)
 
 Jump to: [Quick facts](#quick-facts) | [Download](#download) | [Contents](#dataset-contents) | [Annotation schema](#annotation-schema) | [Indicators](#ux-indicators) | [Benchmark](#benchmark-tasks) | [License](#license) | [Citation](#citation)
 
@@ -20,7 +22,7 @@ Jump to: [Quick facts](#quick-facts) | [Download](#download) | [Contents](#datas
 | Interfaces         | 724 e-commerce interfaces, 701 web + 23 mobile                 |
 | Source datasets    | GazeMining (559), UEyes (86), VisualFlow (79)                  |
 | Annotation files   | 2,896 JSON files, four annotation stages                       |
-| Attention evidence | Raw fixations, duration weighted heatmaps, ordered scanpaths   |
+| Attention evidence | Fixation records, duration weighted heatmaps, ordered scanpaths   |
 | UX label           | Seven indicators aggregated into one composite score, 0 to 100 |
 | Splits             | 506 train / 109 validation / 109 test                          |
 | Annotation quality | 90% to 96% fully accurate, Krippendorff alpha 0.706 to 0.852   |
@@ -40,24 +42,26 @@ Jump to: [Quick facts](#quick-facts) | [Download](#download) | [Contents](#datas
 
 ## Dataset contents
 
-Recommended repository layout. Adjust the folder names to match the archive you actually publish.
+All 724 interface folders follow the same structure. Replace `<sample_id>` with a folder name from `source_pages.csv`.
 
+```text
+<dataset root>/
+  source_pages.csv
+  SOURCES_AND_LICENSES.md
+  <sample_id>/
+    screenshot.png
+    attention_trajectory.png
+    fixations.csv
+    text output/
+      screenshot_step1.json
+      screenshot_step2.json
+      attention_step1.json
+      attention_step2.json
+    UX_Evaluation/
+      ux_score.json
 ```
-ecomux/
-  screenshots/            # 724 screenshots, file name equals page_id
-  fixations/              # raw fixation records, one file per viewer and interface
-  heatmaps/               # duration weighted attention heatmaps (JET colormap)
-  scanpaths/              # rendered scanpaths with ordered fixation markers
-  annotations/            # 2,896 JSON files, four annotation stages
-  indicators.csv          # seven indicators per interface
-  ux_scores.csv           # composite UX score per interface (0 to 100)
-  splits/
-    train.txt             # 506 page_ids
-    val.txt               # 109 page_ids
-    test.txt              # 109 page_ids
-  metadata/
-    sources.csv           # source dataset, upstream DOI, license, attribution
-```
+
+Each fixation CSV includes the viewers for that interface. The trajectory PNG overlays the duration-weighted heatmap and ordered scanpaths on the screenshot.
 
 Composition by source, from the resource paper:
 
@@ -70,33 +74,38 @@ Composition by source, from the resource paper:
 
 Each interface carries one composite UX score and seven indicator values, so any subset can be used for regression, ranking, or correlation analysis without re-deriving the labels.
 
-### Loading the labels
+### Read one sample
+
+Run this Python example from the dataset root. It uses only the standard library.
 
 ```python
-import pandas as pd
-
-scores = pd.read_csv("ux_scores.csv")
-indicators = pd.read_csv("indicators.csv")
-df = scores.merge(indicators, on="page_id")
-print(df[["page_id", "ux_score", "KAC", "TAR", "SPC"]].head())
-```
-
-### Reading one annotation
-
-```python
+import csv
 import json
+from pathlib import Path
 
-with open("annotations/gazemining_0001.json", encoding="utf-8") as f:
-    record = json.load(f)
+with Path("source_pages.csv").open(encoding="utf-8-sig", newline="") as index:
+    sample = Path(next(csv.DictReader(index))["folder"])
 
-print(record["page_id"], record["ux_score"])
-for path in record["attention_paths"]:
-    print(path["path_id"], "->", " -> ".join(path["hotspot_sequence"]))
+with (sample / "fixations.csv").open(encoding="utf-8-sig", newline="") as f:
+    fixation = next(csv.DictReader(f))
+
+def read_json(path):
+    return json.loads(path.read_text(encoding="utf-8-sig"))
+
+elements = read_json(sample / "text output" / "screenshot_step1.json")
+paths = read_json(sample / "text output" / "attention_step2.json")
+score = read_json(sample / "UX_Evaluation" / "ux_score.json")
+
+print(fixation["participant_id"], fixation["x"], fixation["y"], fixation["duration_ms"])
+print(elements["image_size"])
+for path in paths.get("attention_paths", [])[:1]:
+    print(path["hotspot_sequence"])
+print(f"{score['ux_score']:.2f}")
 ```
 
 ## Annotation schema
 
-Four stages, each stored as its own JSON file per interface, together with a per interface summary record.
+Thirty interfaces were manually annotated to establish reference examples. For the remaining interfaces, a vision-language model generated annotations that the annotators manually verified. Each stage has its own JSON file.
 
 | Stage                            | What is annotated                                                                   | Granularity |
 | -------------------------------- | ----------------------------------------------------------------------------------- | ----------- |
@@ -123,7 +132,7 @@ Four coverage indicators come from the annotations, three dynamics indicators co
 
 Scoring notes:
 
-- FTF and NF are transformed as ln(1 + FTF / 1 s) and ln(NF) before normalization.
+- FTF and NF are transformed as ln(1 + FTF / (1 s⁻¹)) and ln(NF) before normalization.
 - Weights are shared across all 724 interfaces, so scores are comparable across sources and platforms.
 - Entropy weighting and equal weighting produce strongly correlated rankings (Spearman rho = 0.8068).
 
@@ -153,7 +162,7 @@ Mean and sample standard deviation over three seeds.
 | Screenshot             | 13.48 +/- 0.62 | 15.53 +/- 0.68 | 0.530 +/- 0.050 |
 | Screenshot + semantics | 12.30 +/- 0.27 | 14.47 +/- 0.65 | 0.601 +/- 0.012 |
 
-Adding element descriptions, bounding boxes, and functional relations through cross attention reduces MAE by 8.77% and RMSE by 6.83%, and improves agreement with the dataset defined UX ranking. Both variants beat the training mean baseline, which is the number to report when comparing new models.
+Adding element descriptions, bounding boxes, and functional relations through cross attention reduces MAE by 8.77% and RMSE by 6.83%, and improves agreement with the dataset defined UX ranking. Both variants beat the training mean baseline, which predicts the training-set mean for every test interface.
 
 ## Validation summary
 
@@ -162,14 +171,11 @@ Adding element descriptions, bounding boxes, and functional relations through cr
 | Annotation reliability, 100 interfaces, 3 reviewers | Fully accurate 90% to 96%, mean score 1.87 to 1.95 of 2    |
 | Inter annotator agreement                           | Krippendorff alpha 0.706 to 0.852 across four stages       |
 | Composite score vs human rating                     | Spearman rho = 0.859 overall, 0.901 on VisualFlow subset   |
-| Heatmap sensitivity                                 | Median SIM 0.963 to 1.000 under sensible parameter changes |
+| Heatmap sensitivity                                 | GazeMining median SIM 0.963–1.000 for selected interpolation-gap, minimum-duration and viewing-distance changes, and 0.813–0.901 for other tested settings |
 
 ## License
 
-- Dataset, annotations, and documentation: **Creative Commons Attribution 4.0 International (CC BY 4.0)**. See `LICENSE`.
-- Source code, scripts, and baselines: **MIT License**. See `LICENSE-CODE`.
-
-Third party screenshots and fixation records are redistributed under the terms of their upstream datasets. Please keep the attribution table in `metadata/sources.csv` intact when you redistribute any subset.
+The archive records attribution and source-specific terms and maps each sample to its source in `source_pages.csv`. The Udeco screenshot release and UEyes v1 list CC BY 4.0. The original GazeMining recordings carry CC0 1.0. VisualFlow includes its own copyright notice and redistribution conditions. Retain the applicable upstream notices when sharing a subset.
 
 ### Upstream sources
 
@@ -195,9 +201,7 @@ No new eye tracking data were collected for this resource. Attention paths and d
 }
 ```
 
-Plain text form:
 
-> TODO: author list (2027). EcomUX: A Multimodal Benchmark Dataset for Semantic Attention and UX Assessment of E-Commerce Web Interfaces. In Proceedings of the ACM Web Conference (WWW 2027), Resource Track.
 
 ## Contact
 
