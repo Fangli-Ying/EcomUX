@@ -11,7 +11,7 @@ description: A multimodal benchmark dataset for semantic attention and UX assess
 
 **EcomUX** is a multimodal benchmark dataset that links recorded visual attention, interface semantics, functional structure, and interface level UX quality for e-commerce interfaces. It is built for research on semantic attention analysis, multimodal interface understanding, and computational UX assessment.
 
-**Authors:** Mingyue Zhao(https://orcid.org/0009-0003-4176-5560) and Fangli Ying(https://orcid.org/0000-0001-8390-3229)
+**Authors:** Mingyue Zhao and Fangli Ying
 
 ![EcomUX example showing a flower store interface, three fixation records, a heatmap, element and hotspot annotations, and a composite UX score of 57.99 out of 100](ecomux-overview.png)
 
@@ -34,11 +34,11 @@ Jump to: [Quick facts](#quick-facts) | [Download](#download) | [Contents](#datas
 
 | Package                        | Size | Link                          |
 | ------------------------------ | ---- | ----------------------------- |
-| Screenshots (724 PNG)          | 445.84 MB |    https://doi.org/10.5281/zenodo.25435396     |
-| Fixation records and attention overlays  | 448.00 MB | https://doi.org/10.5281/zenodo.25435396           |
-| JSON annotations (2,896 files) | 31.06 MB | https://doi.org/10.5281/zenodo.25435396           |
-| Indicators and UX scores (724 JSON files) | 1.57 MB | https://doi.org/10.5281/zenodo.25435396             |
-| Full archive (ZIP)             | 871.35 MB | https://doi.org/10.5281/zenodo.25435396   |
+| Screenshots (724 PNG)          | 445.84 MB |    [https://doi.org/10.5281/zenodo.25435396](https://doi.org/10.5281/zenodo.25435396)     |
+| Fixation records and attention overlays  | 448.00 MB | [https://doi.org/10.5281/zenodo.25435396](https://doi.org/10.5281/zenodo.25435396)           |
+| JSON annotations (2,896 files) | 31.06 MB | [https://doi.org/10.5281/zenodo.25435396](https://doi.org/10.5281/zenodo.25435396)           |
+| Indicators and UX scores (724 JSON files) | 1.57 MB | [https://doi.org/10.5281/zenodo.25435396](https://doi.org/10.5281/zenodo.25435396)             |
+| Full archive (ZIP)             | 871.35 MB | [https://doi.org/10.5281/zenodo.25435396](https://doi.org/10.5281/zenodo.25435396)   |
 
 Component sizes refer to uncompressed files. The full archive size includes the compressed data and supporting documentation (1 MB = 1,000,000 bytes).
 
@@ -111,6 +111,8 @@ print(f"{score['ux_score']:.2f}")
 
 Thirty interfaces were manually annotated to establish reference examples. For the remaining interfaces, a vision-language model generated annotations that the annotators manually verified. Each stage has its own JSON file.
 
+![Qwen3-VL-Plus annotation workflow with manual reference examples, human verification and four JSON outputs](ecomux-annotation.png)
+
 | Stage                            | What is annotated                                                                   | Granularity |
 | -------------------------------- | ----------------------------------------------------------------------------------- | ----------- |
 | Interface element analysis       | Visible elements with id, bounding box, content, semantic category, functional role | Element     |
@@ -123,6 +125,8 @@ Semantic paths keep only mapped hotspots: consecutive fixations inside one hotsp
 ## UX indicators
 
 Four coverage indicators come from the annotations, three dynamics indicators come from the fixation records. All seven are direction adjusted, min max normalized, and combined by entropy weighting into the composite score.
+
+![How semantic annotations and fixation records contribute to seven indicators and a composite UX score of 57.99 for VisualFlow 0138](ecomux-scoring.png)
 
 | Indicator | Meaning                                                       | Source     |
 | --------- | ------------------------------------------------------------- | ---------- |
@@ -179,19 +183,19 @@ Adding element descriptions, bounding boxes, and functional relations through cr
 
 ## License
 
-- Dataset, annotations, and documentation: [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). See [LICENSE](https://github.com/fangli-ying/EcomUX/blob/main/LICENSE).
+- EcomUX annotations, derived UX scores, and documentation: [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). See [LICENSE](https://github.com/fangli-ying/EcomUX/blob/main/LICENSE).
 - Source code, scripts, and baselines: [MIT License](https://opensource.org/license/mit).
 
-The archive records attribution and source-specific terms and maps each sample to its source in `source_pages.csv`. The Udeco screenshot release and UEyes v1 list CC BY 4.0. The original GazeMining recordings carry CC0 1.0. VisualFlow includes its own copyright notice and redistribution conditions. Retain the applicable upstream notices when sharing a subset.
+The archive records attribution and source-specific terms and maps each sample to its source in `source_pages.csv`. The Udeco screenshot release and UEyes v1 list CC BY 4.0. The original GazeMining recordings carry CC0 1.0. When redistributing materials from the 79 VisualFlow interfaces, include the [original copyright notice, conditions, and disclaimer](VisualFlow_COPYRIGHT.txt). Using the names of the copyright holders or contributors to endorse or promote derived products requires prior written permission.
 
 ### Upstream sources
 
 | Source                      | Reference                                      | Upstream terms      |
 | --------------------------- | ---------------------------------------------- | ------------------- |
-| GazeMining                  | Menges 2021, doi:10.5281/zenodo.5031618        | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
-| Udeco preprocessing release | Aspandi Latif 2022, doi:10.18419/DARUS-3251    | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| UEyes                       | Jiang et al. 2023, doi:10.1145/3544548.3581096 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| VisualFlow                  | Pang et al. 2016, doi:10.1145/2980179.2982422  | Original copyright and redistribution terms |
+| GazeMining                  | Menges 2021, [doi:10.5281/zenodo.5031618](https://doi.org/10.5281/zenodo.5031618)        | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| Udeco preprocessing release | Aspandi Latif 2022, [doi:10.18419/DARUS-3251](https://doi.org/10.18419/DARUS-3251)    | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| UEyes                       | Jiang et al. 2023, [doi:10.1145/3544548.3581096](https://doi.org/10.1145/3544548.3581096) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| VisualFlow                  | Pang et al. 2016, [doi:10.1145/2980179.2982422](https://doi.org/10.1145/2980179.2982422)  | [Original copyright and redistribution terms](VisualFlow_COPYRIGHT.txt) |
 
 No new eye tracking data were collected for this resource. Attention paths and durations derive from the recorded fixations of the source datasets.
 
@@ -217,6 +221,6 @@ No new eye tracking data were collected for this resource. Attention paths and d
 
 ## Contact
 
-Questions, bug reports, and requests for additional splits: open an issue in this repository or write to 24013703@mail.ecust.edu.cn
+Questions, bug reports, and requests for additional splits: open an issue in this repository or write to [24013703@mail.ecust.edu.cn](mailto:24013703@mail.ecust.edu.cn)
 
 Last updated: 2026-12-18.

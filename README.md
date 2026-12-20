@@ -1,8 +1,12 @@
-# EcomUX
+# EcomUX: A Multimodal Benchmark Dataset for Semantic Attention and UX Assessment of E-Commerce Web Interfaces
 
-EcomUX is a dataset of **724 e-commerce interfaces** that connects what an interface displays with where people looked. Each sample pairs an interface screenshot with observed fixation records, an attention visualization, four semantic annotation files, and a composite UX score. The data support tasks such as predicting attention from a screenshot, tracing visits between interface elements, and predicting the derived UX score.
+EcomUX is a multimodal benchmark dataset for studying visual attention and assessing user experience (UX) across **724 e-commerce interfaces** on web and mobile platforms. It links recorded fixations to the visual elements people viewed and the functions those elements serve. For example, researchers can trace how viewers shifted their attention between a product headline and the image it describes.
 
-**Authors:** Mingyue Zhao(24013703@mail.ecust.edu.cn) and Fangli Ying(yfangli@ecust.edu.cn)
+Each sample includes a screenshot, fixation records, and an overlay showing a duration-weighted heatmap and individual scanpaths. Four stages of semantic annotation identify visual elements, describe their functional relationships, associate attention hotspots with elements, and record the order in which viewers visited those hotspots.
+
+Each interface also has a **composite UX score ranging from 0 to 100**. We use entropy weighting to combine seven indicators that measure which elements viewers attended to and how their attention shifted over time. The two benchmark tasks are visual attention prediction and UX score prediction.
+
+**Authors:** Mingyue Zhao and Fangli Ying
 
 [Project website](https://fangli-ying.github.io/EcomUX/) · [Benchmark and validation](docs/index.md#benchmark-tasks)
 
@@ -44,6 +48,8 @@ The **Heatmap** panel in the figure isolates the duration layer for readability.
 
 Thirty interfaces were annotated manually to establish consistent criteria and provide reference examples. For the remaining interfaces, a vision-language model generated the annotations, and the annotators verified them manually. The four files answer different questions about the same screenshot.
 
+![Qwen3-VL-Plus annotation workflow with manual reference examples, human verification and four JSON outputs](ecomux-annotation.png)
+
 | Stage | File in `text output/` | Question answered |
 | --- | --- | --- |
 | 1. Elements | `screenshot_step1.json` | What is on the interface? Each element has an ID such as `E7`, a semantic label, a role, and a bounding box. |
@@ -60,6 +66,8 @@ In the illustrated sample, relation `R1` links the headline (`E7`) to the orchid
 ## Composite UX score
 
 Each interface receives a **derived score from 0 to 100**. It summarizes seven indicators of how recorded attention relates to the annotated interface. It is a computational target for analysis or prediction. The source studies did not collect this number as a participant rating of satisfaction or usability.
+
+![How semantic annotations and fixation records contribute to seven indicators and a composite UX score of 57.99 for VisualFlow 0138](ecomux-scoring.png)
 
 | Indicator | Quantity measured before normalization |
 | --- | --- |
@@ -141,12 +149,12 @@ print(f"{score['ux_score']:.2f}")
 
 ## Attribution, citation, and reuse
 
-- **Dataset, annotations, and documentation:** Creative Commons Attribution 4.0 International (CC BY 4.0). See [LICENSE](LICENSE).
+- **EcomUX annotations, derived UX scores, and documentation:** Creative Commons Attribution 4.0 International (CC BY 4.0). See [LICENSE](LICENSE).
 
 When reporting results, identify **EcomUX**, link to the [project website](https://fangli-ying.github.io/EcomUX/), and cite the upstream sources used in your analysis. For an individual interface, the `source_pages.csv` identifies the relevant source records.
 
 - **GazeMining and Udeco.** Credit Raphael Menges for the original recordings and the Udeco release for the preprocessed screenshots. The original GazeMining package carries CC0 1.0. The Udeco release lists CC BY 4.0. [GazeMining record](https://doi.org/10.5281/zenodo.5031618) · [Udeco record](https://doi.org/10.18419/DARUS-3251) · `GazeMining_LEGAL.txt`
-- **UEyes.** Cite Jiang et al., *UEyes: Understanding Visual Saliency across User Interface Types* (2023). The v1 dataset release lists CC BY 4.0. [Paper](https://doi.org/10.1145/3544548.3581096) · [Dataset](https://.org/10.5281/zenodo.8010312) · `UEyes_README.md`
-- **VisualFlow.** Cite Pang, Cao, Lau, and Chan, *Directing User Attention via Visual Flow on Web Designs* (2016). Retain the copyright notice, conditions, and disclaimer supplied with the original package. [Paper](https://doi.org/10.1145/2980179.2982422) · `VisualFlow_COPYRIGHT.txt`
+- **UEyes.** Cite Jiang et al., *UEyes: Understanding Visual Saliency across User Interface Types* (2023). The v1 dataset release lists CC BY 4.0. [Paper](https://doi.org/10.1145/3544548.3581096) · [Dataset](https://doi.org/10.5281/zenodo.8010312) · `UEyes_README.md`
+- **VisualFlow.** Cite Pang, Cao, Lau, and Chan, *Directing User Attention via Visual Flow on Web Designs* (2016). EcomUX uses 79 interfaces from VisualFlow. When redistributing VisualFlow materials, include the [original copyright notice, conditions, and disclaimer](docs/VisualFlow_COPYRIGHT.txt). Using the names of the copyright holders or contributors to endorse or promote derived products requires prior written permission. [Paper](https://doi.org/10.1145/2980179.2982422)
 
 EcomUX adds coordinate processing, attention overlays, annotations, and scores. Materials from each upstream dataset retain their original license terms.
