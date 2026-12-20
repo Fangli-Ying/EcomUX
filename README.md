@@ -2,6 +2,8 @@
 
 EcomUX is a dataset of **724 e-commerce interfaces** that connects what an interface displays with where people looked. Each sample pairs an interface screenshot with observed fixation records, an attention visualization, four semantic annotation files, and a composite UX score. The data support tasks such as predicting attention from a screenshot, tracing visits between interface elements, and predicting the derived UX score.
 
+**Authors:** Mingyue Zhao(24013703@mail.ecust.edu.cn) and Fangli Ying(yfangli@ecust.edu.cn)
+
 [Project website](https://fangli-ying.github.io/EcomUX/) · [Benchmark and validation](docs/index.md#benchmark-tasks)
 
 ![EcomUX example showing a flower store interface, three fixation records, a heatmap, element and hotspot annotations, and a composite UX score of 57.99 out of 100](ecomux-overview.png)
@@ -139,10 +141,12 @@ print(f"{score['ux_score']:.2f}")
 
 ## Attribution, citation, and reuse
 
+- **Dataset, annotations, and documentation:** Creative Commons Attribution 4.0 International (CC BY 4.0). See [LICENSE](LICENSE).
+
 When reporting results, identify **EcomUX**, link to the [project website](https://fangli-ying.github.io/EcomUX/), and cite the upstream sources used in your analysis. For an individual interface, the `source_pages.csv` identifies the relevant source records.
 
 - **GazeMining and Udeco.** Credit Raphael Menges for the original recordings and the Udeco release for the preprocessed screenshots. The original GazeMining package carries CC0 1.0. The Udeco release lists CC BY 4.0. [GazeMining record](https://doi.org/10.5281/zenodo.5031618) · [Udeco record](https://doi.org/10.18419/DARUS-3251) · `GazeMining_LEGAL.txt`
-- **UEyes.** Cite Jiang et al., *UEyes: Understanding Visual Saliency across User Interface Types* (2023). The v1 dataset release lists CC BY 4.0. [Paper](https://doi.org/10.1145/3544548.3581096) · [Dataset](https://doi.org/10.5281/zenodo.8010312) · `UEyes_README.md`
+- **UEyes.** Cite Jiang et al., *UEyes: Understanding Visual Saliency across User Interface Types* (2023). The v1 dataset release lists CC BY 4.0. [Paper](https://doi.org/10.1145/3544548.3581096) · [Dataset](https://.org/10.5281/zenodo.8010312) · `UEyes_README.md`
 - **VisualFlow.** Cite Pang, Cao, Lau, and Chan, *Directing User Attention via Visual Flow on Web Designs* (2016). Retain the copyright notice, conditions, and disclaimer supplied with the original package. [Paper](https://doi.org/10.1145/2980179.2982422) · `VisualFlow_COPYRIGHT.txt`
 
 EcomUX adds coordinate processing, attention overlays, annotations, and scores. Materials from each upstream dataset retain their original license terms.

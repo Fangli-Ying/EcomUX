@@ -11,6 +11,8 @@ description: A multimodal benchmark dataset for semantic attention and UX assess
 
 **EcomUX** is a multimodal benchmark dataset that links recorded visual attention, interface semantics, functional structure, and interface level UX quality for e-commerce interfaces. It is built for research on semantic attention analysis, multimodal interface understanding, and computational UX assessment.
 
+**Authors:** Mingyue Zhao(https://orcid.org/0009-0003-4176-5560) and Fangli Ying(https://orcid.org/0000-0001-8390-3229)
+
 ![EcomUX example showing a flower store interface, three fixation records, a heatmap, element and hotspot annotations, and a composite UX score of 57.99 out of 100](ecomux-overview.png)
 
 Jump to: [Quick facts](#quick-facts) | [Download](#download) | [Contents](#dataset-contents) | [Annotation schema](#annotation-schema) | [Indicators](#ux-indicators) | [Benchmark](#benchmark-tasks) | [License](#license) | [Citation](#citation)
@@ -32,13 +34,15 @@ Jump to: [Quick facts](#quick-facts) | [Download](#download) | [Contents](#datas
 
 | Package                        | Size | Link                          |
 | ------------------------------ | ---- | ----------------------------- |
-| Screenshots (724 PNG)          | TODO | [Zenodo DOI: TODO]            |
-| Fixation records and heatmaps  | TODO | [Zenodo DOI: TODO]            |
-| JSON annotations (2,896 files) | TODO | [Zenodo DOI: TODO]            |
-| Indicators and UX scores (CSV) | TODO | [Zenodo DOI: TODO]            |
-| Full archive                   | TODO | [Hugging Face / Zenodo: TODO] |
+| Screenshots (724 PNG)          | 445.84 MB |    https://doi.org/10.5281/zenodo.25435396     |
+| Fixation records and attention overlays  | 448.00 MB | https://doi.org/10.5281/zenodo.25435396           |
+| JSON annotations (2,896 files) | 31.06 MB | https://doi.org/10.5281/zenodo.25435396           |
+| Indicators and UX scores (724 JSON files) | 1.57 MB | https://doi.org/10.5281/zenodo.25435396             |
+| Full archive (ZIP)             | 871.35 MB | https://doi.org/10.5281/zenodo.25435396   |
 
-> Placeholder note: replace the TODO cells with the final archive links (Zenodo DOI or Hugging Face dataset page) before submitting the resource paper. Keep one canonical DOI, and use the GitHub repository link only as a mirror.
+Component sizes refer to uncompressed files. The full archive size includes the compressed data and supporting documentation (1 MB = 1,000,000 bytes).
+
+
 
 ## Dataset contents
 
@@ -175,29 +179,37 @@ Adding element descriptions, bounding boxes, and functional relations through cr
 
 ## License
 
+- Dataset, annotations, and documentation: [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). See [LICENSE](https://github.com/fangli-ying/EcomUX/blob/main/LICENSE).
+- Source code, scripts, and baselines: [MIT License](https://opensource.org/license/mit).
+
 The archive records attribution and source-specific terms and maps each sample to its source in `source_pages.csv`. The Udeco screenshot release and UEyes v1 list CC BY 4.0. The original GazeMining recordings carry CC0 1.0. VisualFlow includes its own copyright notice and redistribution conditions. Retain the applicable upstream notices when sharing a subset.
 
 ### Upstream sources
 
 | Source                      | Reference                                      | Upstream terms      |
 | --------------------------- | ---------------------------------------------- | ------------------- |
-| GazeMining                  | Menges 2021, doi:10.5281/zenodo.5031618        | See upstream record |
-| Udeco preprocessing release | Aspandi Latif 2022, doi:10.18419/DARUS-3251    | See upstream record |
-| UEyes                       | Jiang et al. 2023, doi:10.1145/3544548.3581096 | See upstream record |
-| VisualFlow                  | Pang et al. 2016, doi:10.1145/2980179.2982422  | See upstream record |
+| GazeMining                  | Menges 2021, doi:10.5281/zenodo.5031618        | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| Udeco preprocessing release | Aspandi Latif 2022, doi:10.18419/DARUS-3251    | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| UEyes                       | Jiang et al. 2023, doi:10.1145/3544548.3581096 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| VisualFlow                  | Pang et al. 2016, doi:10.1145/2980179.2982422  | Original copyright and redistribution terms |
 
 No new eye tracking data were collected for this resource. Attention paths and durations derive from the recorded fixations of the source datasets.
 
 ## Citation
 
 ```bibtex
-@inproceedings{ecomux2027,
-  title     = {EcomUX: A Multimodal Benchmark Dataset for Semantic Attention and UX Assessment of E-Commerce Web Interfaces},
-  author    = {TODO: full author list},
-  booktitle = {Proceedings of the ACM Web Conference (WWW 2027), Resource Track},
-  year      = {2027},
-  publisher = {ACM},
-  doi       = {TODO}
+@dataset{zhao_2026_25435396,
+  author       = {Zhao, Mingyue and
+                  Ying, Fangli},
+  title        = {EcomUX: A Multimodal Benchmark Dataset for
+                   Semantic Attention and UX Assessment of E-Commerce
+                   Web Interfaces
+                  },
+  month        = dec,
+  year         = 2026,
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.25435396},
+  url          = {https://doi.org/10.5281/zenodo.25435396},
 }
 ```
 
@@ -205,6 +217,6 @@ No new eye tracking data were collected for this resource. Attention paths and d
 
 ## Contact
 
-Questions, bug reports, and requests for additional splits: open an issue in this repository or write to TODO: contact email.
+Questions, bug reports, and requests for additional splits: open an issue in this repository or write to 24013703@mail.ecust.edu.cn
 
 Last updated: 2026-12-18.
