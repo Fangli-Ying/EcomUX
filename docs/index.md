@@ -19,30 +19,28 @@ Jump to: [Quick facts](#quick-facts) | [Download](#download) | [Contents](#datas
 
 ## Quick facts
 
-| Item               | Value                                                          |
-| ------------------ | -------------------------------------------------------------- |
-| Interfaces         | 724 e-commerce interfaces, 701 web + 23 mobile                 |
-| Source datasets    | GazeMining (559), UEyes (86), VisualFlow (79)                  |
-| Annotation files   | 2,896 JSON files, four annotation stages                       |
-| Attention evidence | Fixation records, duration weighted heatmaps, ordered scanpaths   |
-| UX label           | Seven indicators aggregated into one composite score, 0 to 100 |
-| Splits             | 506 train / 109 validation / 109 test                          |
-| Annotation quality | 90% to 96% fully accurate, Krippendorff alpha 0.706 to 0.852   |
-| Score validity     | Spearman rho = 0.859 against human UX ratings (N = 100)        |
+| Item               | Value                                                           |
+| ------------------ | --------------------------------------------------------------- |
+| Interfaces         | 724 e-commerce interfaces, 701 web + 23 mobile                  |
+| Source datasets    | GazeMining (559), UEyes (86), VisualFlow (79)                   |
+| Annotation files   | 2,896 JSON files, four annotation stages                        |
+| Attention evidence | Fixation records, duration weighted heatmaps, ordered scanpaths |
+| UX label           | Seven indicators aggregated into one composite score, 0 to 100  |
+| Splits             | 506 train / 109 validation / 109 test                           |
+| Annotation quality | 90% to 96% fully accurate, Krippendorff alpha 0.706 to 0.852    |
+| Score validity     | Spearman rho = 0.859 against human UX ratings (N = 100)         |
 
 ## Download
 
-| Package                        | Size | Link                          |
-| ------------------------------ | ---- | ----------------------------- |
-| Screenshots (724 PNG)          | 445.84 MB |    [https://doi.org/10.5281/zenodo.25435396](https://doi.org/10.5281/zenodo.25435396)     |
-| Fixation records and attention overlays  | 448.00 MB | [https://doi.org/10.5281/zenodo.25435396](https://doi.org/10.5281/zenodo.25435396)           |
-| JSON annotations (2,896 files) | 31.06 MB | [https://doi.org/10.5281/zenodo.25435396](https://doi.org/10.5281/zenodo.25435396)           |
-| Indicators and UX scores (724 JSON files) | 1.57 MB | [https://doi.org/10.5281/zenodo.25435396](https://doi.org/10.5281/zenodo.25435396)             |
-| Full archive (ZIP)             | 871.35 MB | [https://doi.org/10.5281/zenodo.25435396](https://doi.org/10.5281/zenodo.25435396)   |
+| Package                                   | Size      | Link                                                                               |
+| ----------------------------------------- | --------- | ---------------------------------------------------------------------------------- |
+| Screenshots (724 PNG)                     | 445.84 MB | [https://doi.org/10.5281/zenodo.25435396](https://doi.org/10.5281/zenodo.25435396) |
+| Fixation records and attention overlays   | 448.00 MB | [https://doi.org/10.5281/zenodo.25435396](https://doi.org/10.5281/zenodo.25435396) |
+| JSON annotations (2,896 files)            | 31.06 MB  | [https://doi.org/10.5281/zenodo.25435396](https://doi.org/10.5281/zenodo.25435396) |
+| Indicators and UX scores (724 JSON files) | 1.57 MB   | [https://doi.org/10.5281/zenodo.25435396](https://doi.org/10.5281/zenodo.25435396) |
+| Full archive (ZIP)                        | 871.35 MB | [https://doi.org/10.5281/zenodo.25435396](https://doi.org/10.5281/zenodo.25435396) |
 
 Component sizes refer to uncompressed files. The full archive size includes the compressed data and supporting documentation (1 MB = 1,000,000 bytes).
-
-
 
 ## Dataset contents
 
@@ -174,11 +172,11 @@ Adding element descriptions, bounding boxes, and functional relations through cr
 
 ## Validation summary
 
-| Check                                               | Result                                                     |
-| --------------------------------------------------- | ---------------------------------------------------------- |
-| Annotation reliability, 100 interfaces, 3 reviewers | Fully accurate 90% to 96%, mean score 1.87 to 1.95 of 2    |
-| Inter annotator agreement                           | Krippendorff alpha 0.706 to 0.852 across four stages       |
-| Composite score vs human rating                     | Spearman rho = 0.859 overall, 0.901 on VisualFlow subset   |
+| Check                                               | Result                                                                                                                                                     |
+| --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Annotation reliability, 100 interfaces, 3 reviewers | Fully accurate 90% to 96%, mean score 1.87 to 1.95 of 2                                                                                                    |
+| Inter annotator agreement                           | Krippendorff alpha 0.706 to 0.852 across four stages                                                                                                       |
+| Composite score vs human rating                     | Spearman rho = 0.859 overall, 0.901 on VisualFlow subset                                                                                                   |
 | Heatmap sensitivity                                 | GazeMining median SIM 0.963–1.000 for selected interpolation-gap, minimum-duration and viewing-distance changes, and 0.813–0.901 for other tested settings |
 
 ## License
@@ -190,11 +188,11 @@ The archive records attribution and source-specific terms and maps each sample t
 
 ### Upstream sources
 
-| Source                      | Reference                                      | Upstream terms      |
-| --------------------------- | ---------------------------------------------- | ------------------- |
-| GazeMining                  | Menges 2021, [doi:10.5281/zenodo.5031618](https://doi.org/10.5281/zenodo.5031618)        | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
-| Udeco preprocessing release | Aspandi Latif 2022, [doi:10.18419/DARUS-3251](https://doi.org/10.18419/DARUS-3251)    | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| UEyes                       | Jiang et al. 2023, [doi:10.1145/3544548.3581096](https://doi.org/10.1145/3544548.3581096) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Source                      | Reference                                                                                 | Upstream terms                                                          |
+| --------------------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| GazeMining                  | Menges 2021, [doi:10.5281/zenodo.5031618](https://doi.org/10.5281/zenodo.5031618)         | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)           |
+| Udeco preprocessing release | Aspandi Latif 2022, [doi:10.18419/DARUS-3251](https://doi.org/10.18419/DARUS-3251)        | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)               |
+| UEyes                       | Jiang et al. 2023, [doi:10.1145/3544548.3581096](https://doi.org/10.1145/3544548.3581096) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)               |
 | VisualFlow                  | Pang et al. 2016, [doi:10.1145/2980179.2982422](https://doi.org/10.1145/2980179.2982422)  | [Original copyright and redistribution terms](VisualFlow_COPYRIGHT.txt) |
 
 No new eye tracking data were collected for this resource. Attention paths and durations derive from the recorded fixations of the source datasets.
@@ -217,10 +215,8 @@ No new eye tracking data were collected for this resource. Attention paths and d
 }
 ```
 
-
-
 ## Contact
 
-Questions, bug reports, and requests for additional splits: open an issue in this repository or write to [24013703@mail.ecust.edu.cn](mailto:24013703@mail.ecust.edu.cn)
+Questions, bug reports, and requests for additional splits: open an issue in this repository or write to [Mingyue Zhao](mailto:24013703@mail.ecust.edu.cn)
 
 Last updated: 2026-12-18.
